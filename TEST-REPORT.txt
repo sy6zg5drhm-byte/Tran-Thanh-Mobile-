@@ -1,0 +1,40 @@
+KẾT QUẢ KIỂM THỬ TỰ ĐỘNG (node test.js, IndexedDB giả lập, chạy mã nguồn thật)
+
+PASS Nhập 10 sản phẩm ở đúng kho (bán/sửa chữa)
+PASS Bán 3 → tồn còn 7, giá vốn lưu cố định
+PASS Lưu tên người bán và người thực hiện
+PASS Sổ tiền gắn bộ phận Bán hàng + người thực hiện
+PASS Không cho bán vượt tồn khả dụng
+PASS Bấm xác nhận hai lần chỉ trừ kho một lần (7→5)
+PASS Nhập giá khác → bình quân gia quyền (5×30000+10×40000)/15
+PASS Trả hàng tốt cộng lại kho (15→16)
+PASS Trả hàng lỗi không cộng kho khả dụng, vào kho lỗi
+PASS Tiếp nhận sửa chữa, cọc ghi là tiền thu (journal dept sua)
+PASS Giữ linh kiện: tồn 10, khả dụng 9
+PASS Xuất linh kiện: tồn 9, hết giữ, đúng một lần
+PASS Giao máy: doanh thu 1.000.000, giá vốn 500.000, không trừ kho lần nữa
+PASS Cọc không tính hai lần (cọc 100k + thu thêm 900k)
+PASS Doanh thu thuần = bán + sửa − hoàn
+PASS Tab Bán hàng và Sửa chữa tách riêng, cộng lại = Tổng hợp
+PASS Chuyển khoản tách khỏi tiền mặt
+PASS Mở ca bộ phận Bán hàng, tiền đầu ca lưu riêng
+PASS Chốt quỹ khớp (chênh lệch 0), tiền đầu ca không vào doanh thu
+PASS Sau chốt: chặn giao dịch bộ phận Bán hàng
+PASS Bộ phận Sửa chữa vẫn hoạt động độc lập khi Bán hàng đã chốt
+PASS Đồng bộ: tồn kho tính lại từ nhật ký, ghi trùng không trừ hai lần
+PASS Sao lưu/khôi phục giữ nguyên dữ liệu
+PASS Tất cả màn hình hiển thị không lỗi
+PASS Nhân viên chỉ thấy phạm vi của mình (không thấy đơn người khác, dòng tiền)
+PASS Nhân viên xem đúng đơn do mình xác nhận
+
+Kết quả: 26 đạt, 0 lỗi
+
+CHƯA KIỂM THỬ THỰC TẾ (cần bạn thử trên máy thật):
+- Giao diện trên iPhone/Safari (bố cục, vùng an toàn, kích thước chữ sau khi thu gọn, logo mới)
+- Cài PWA lên màn hình chính và chạy ngoại tuyến thật (Service Worker)
+- Đồng bộ Supabase thật giữa hai thiết bị (chỉ kiểm thử phần tính lại tồn kho từ nhật ký; chưa gọi máy chủ)
+- Chạy migration-v5.sql trên dự án Supabase thật
+- Xuất CSV / Excel (.xls) / PDF (in) trên iPhone
+- Đăng nhập PIN, tự khóa theo thời gian
+- Quyền nhân viên qua tài khoản Supabase thật (chỉ kiểm thử phần lọc số liệu trong ứng dụng)
+- Hai thiết bị cùng bán một mặt hàng cùng lúc (tồn có thể âm; ứng dụng gắn cờ "Âm kho - cần kiểm tra")

@@ -1,0 +1,6 @@
+V8 thử nghiệm — nâng cấp trực tiếp từ V7. Sao lưu dữ liệu trước khi thay file. Không xóa IndexedDB. Cập nhật tất cả thiết bị cùng lúc.
+Dự án Supabase mới: chạy setup-v8.sql trong SQL Editor. Sau đó tạo một user trong Authentication > Users, sao chép UUID và chạy riêng câu lệnh dưới (thay UUID):
+with s as (insert into shops(name) values('TT Mobile') returning id)
+insert into members(user_id,shop_id,role,name) select 'UUID-THAY-TAI-DAY',id,'owner','TT Mobile' from s;
+Chỉ chạy tạo cửa hàng một lần. Hai máy dùng cùng email/mật khẩu, Project URL và anon public key. Không dùng service_role. Cấu hình tại Quản lý > Tài khoản và đồng bộ.
+Cảnh báo: dữ liệu cũ trước khi đăng nhập không tự tải lên; không dùng hai máy với dữ liệu cũ khác nhau. Kiểm thử trên dữ liệu mẫu trước. SQL chưa được chạy trên Supabase thật. Đồng bộ V7 kế thừa vẫn có rủi ro ghi đè phiếu khi sửa đồng thời, chưa xử lý xung đột đầy đủ. Chưa có kiểm kho, bảo hành, đối soát CK độc lập, danh sách thiết bị liên kết, ảnh đại diện, tự đính kèm ảnh lỗi, bộ lọc lịch sử đầy đủ, chỉnh số lượng linh kiện đã xuất. Không dùng cho dữ liệu thật trước khi kiểm thử hai máy.

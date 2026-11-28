@@ -1,0 +1,31 @@
+PASS Nhập 10 sản phẩm ở đúng kho (bán/sửa chữa)
+PASS Bán 3 → tồn còn 7, giá vốn lưu cố định
+PASS Lưu tên người bán và người thực hiện
+PASS Sổ tiền gắn bộ phận Bán hàng + người thực hiện
+PASS Không cho bán vượt tồn khả dụng
+PASS Bấm xác nhận hai lần chỉ trừ kho một lần (7→5)
+PASS Nhập giá khác → bình quân gia quyền (5×30000+10×40000)/15
+PASS Trả hàng tốt cộng lại kho (15→16)
+PASS Trả hàng lỗi không cộng kho khả dụng, vào kho lỗi
+PASS Tiếp nhận sửa chữa, cọc ghi là tiền thu (journal dept sua)
+PASS Giữ linh kiện: tồn 10, khả dụng 9
+PASS Xuất linh kiện: tồn 9, hết giữ, đúng một lần
+PASS Giao máy: doanh thu 1.000.000, giá vốn 500.000, không trừ kho lần nữa
+PASS Cọc không tính hai lần (cọc 100k + thu thêm 900k)
+PASS Doanh thu thuần = bán + sửa − hoàn
+PASS Tab Bán hàng và Sửa chữa tách riêng, cộng lại = Tổng hợp
+PASS Chuyển khoản tách khỏi tiền mặt
+PASS Mở ca bộ phận Bán hàng, tiền đầu ca lưu riêng
+PASS Chốt quỹ khớp (chênh lệch 0), tiền đầu ca không vào doanh thu
+PASS Sau chốt: chặn giao dịch bộ phận Bán hàng
+PASS Bộ phận Sửa chữa vẫn hoạt động độc lập khi Bán hàng đã chốt
+PASS Đồng bộ: tồn kho tính lại từ nhật ký, ghi trùng không trừ hai lần
+PASS Sao lưu/khôi phục giữ nguyên dữ liệu
+PASS Tất cả màn hình hiển thị không lỗi
+PASS Nhân viên chỉ thấy phạm vi của mình (không thấy đơn người khác, dòng tiền)
+PASS Nhân viên xem đúng đơn do mình xác nhận
+PASS V6 hàng lỗi giảm kho, không ghi tiền
+PASS V6 sửa thông tin phiếu đã giao không đổi doanh thu
+PASS V6 service worker có danh sách cache
+
+Kết quả: 29 đạt, 0 lỗi

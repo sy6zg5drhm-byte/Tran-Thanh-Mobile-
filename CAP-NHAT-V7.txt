@@ -1,0 +1,8 @@
+V7 - bản thử nghiệm nhiều nhân viên
+1. Trên V6.2, sao lưu từng máy, đồng bộ hết dữ liệu, kiểm tra kho trên Supabase. Không nâng cấp nếu còn giao dịch chưa đồng bộ. Dữ liệu chỉ có trên máy không được tự động nhập vào máy chủ bởi V7.
+2. Dừng thao tác trên tất cả máy. Chạy migration-v7.sql trong SQL Editor sau migration-v5.sql. Cập nhật tất cả máy cùng lúc; bản cũ không còn quyền ghi trực tiếp.
+3. Tạo hai user riêng trong Authentication > Users; thêm từng UUID vào members cùng shop_id, role staff, name khác nhau. Dùng tài khoản riêng trên từng máy. Không dùng service_role.
+4. Tải toàn bộ mã nguồn lên GitHub Pages, mở lại hai lần, đăng nhập đồng bộ và kiểm tra tồn kho trước khi bán.
+5. Thử với hàng giả: kho 5, hai máy bán 2 và 1, đồng bộ xong còn 2. Kho 1, hai máy cùng bán 1: chỉ một lô được máy chủ chấp nhận. Lô bị từ chối còn trên máy, xem lỗi trong Quản lý > Đồng bộ Supabase. Dừng bán trên máy lỗi và báo chủ; chưa có màn hình giải quyết xung đột. Không xóa dữ liệu trình duyệt.
+6. Giao dịch được lưu cục bộ trước kể cả khi online; thông báo chờ xác nhận không phải xác nhận máy chủ. Báo cáo cục bộ có thể chứa giao dịch chưa được chấp nhận. Nhân viên vẫn xem báo cáo của mình; chủ xem chung.
+7. Chưa kiểm thử SQL trên Supabase thật, chưa kiểm thử hai điện thoại, chưa giải quyết xung đột chỉnh sửa phiếu/quỹ hoặc bảo mật giá vốn. Không dùng chính thức trước khi kiểm thử. Không tự động chuyển dữ liệu giữa các cửa hàng trên cùng thiết bị.

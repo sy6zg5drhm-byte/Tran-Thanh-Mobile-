@@ -1,0 +1,6 @@
+V8.1 – bản thử nghiệm nâng cấp
+Sao lưu dữ liệu trước khi nâng cấp. Cập nhật đồng thời cả hai máy.
+Dự án Supabase mới: chạy setup-v81.sql (không chạy setup-v8.sql hay migration cũ riêng). Sau đó tạo người dùng Authentication và gán owner theo hướng dẫn trong SQL. Chưa kiểm thử PostgreSQL/Supabase thật.
+Nếu đã có giao dịch chờ từ V8, không đồng bộ bằng V8.1 trước khi đối soát; định dạng batch mới có base version. Không xóa outbox.
+Đã bổ sung kiểm kho, thiết lập thời hạn bảo hành, đối soát CK, chỉnh linh kiện phiếu chưa giao, thiết bị từng đồng bộ, ảnh hồ sơ/báo lỗi, lọc lịch sử bán và phát hiện xung đột phiên bản.
+Giới hạn: chưa có quy trình bảo hành xuất linh kiện miễn phí; chưa chỉnh linh kiện phiếu đã giao; chưa có giải quyết xung đột tự động hay hủy batch an toàn; đối soát ngày đã chốt bị khóa; ảnh email cần chia sẻ/đính kèm thủ công; chưa lọc lịch sử sửa theo ngày giao. Chưa kiểm thử trình duyệt iPhone hoặc hai máy thật.

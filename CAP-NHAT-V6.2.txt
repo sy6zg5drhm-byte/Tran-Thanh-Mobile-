@@ -1,0 +1,1 @@
+Bỏ yêu cầu tạo hồ sơ khi mở lần đầu. Tự tạo hồ sơ cục bộ mặc định. PIN đã đặt trước đây vẫn được giữ; có thể tắt trong Quản lý > Hồ sơ và bảo mật. Đăng nhập Supabase không thay đổi.
